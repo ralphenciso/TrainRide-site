@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<script type="module" crossorigin src="./assets/index-3yYtvH4A.js"></script>
+<link rel="icon" href="data:,">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Endless Rail</title>
+  <style>
+    body {
+      margin: 0;
+      color: #143b40;
+      font: 600 15px system-ui;
+      overflow: hidden;
+      background: #96d8ea;
+    }
+    header,
+    nav,
+    button,
+    section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    nav {
+      position: fixed;
+      z-index: 1;
+    }
+    header {
+      inset: 26px 3% auto;
+      color: white;
+      text-shadow: 0 2px 8px #17415840;
+      font-size: 23px;
+      letter-spacing: -0.8px;
+    }
+    button,
+    nav {
+      background: #fffff6ef;
+      box-shadow: 0 4px 24px #13333924;
+      border-radius: 40px;
+    }
+    button {
+      height: 44px;
+      min-width: 44px;
+      border: 0;
+      color: inherit;
+      justify-content: center;
+      cursor: pointer;
+      font: inherit;
+      padding: 0 15px;
+    }
+    section {
+      margin-left: auto;
+      color: #153f42;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+    svg {
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    header > svg {
+      width: 34px;
+      height: 34px;
+    }
+    nav {
+      bottom: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    nav button {
+      box-shadow: none;
+      background: none;
+      padding: 0 9px;
+      height: 36px;
+    }
+    button:hover {
+      background: #d9eee7;
+    }
+    button[aria-pressed="true"],
+    #play {
+      background: #11645d;
+      color: white;
+    }
+    #play,
+    #full {
+      height: 44px;
+      padding: 0;
+    }
+    #play {
+      margin-right: 8px;
+    }
+    output {
+      border-left: 1px solid #b2c7be;
+      margin: 0 12px 0 8px;
+      padding-left: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 550px) {
+      header {
+        font-size: 18px;
+        top: 14px;
+      }
+      span {
+        display: none;
+      }
+      section button {
+        padding: 0;
+      }
+      nav {
+        gap: 0;
+        font-size: 13px;
+      }
+      output {
+        padding-left: 7px;
+        margin: 0 6px;
+      }
+    }
+    #where {
+      position: absolute;
+      top: 56px;
+      left: 0;
+      background: #113839d9;
+      color: white;
+      border-radius: 20px;
+      padding: 8px 15px;
+      font-size: 14px;
+      letter-spacing: 0.1px;
+      transition: opacity 0.6s;
+      opacity: 0;
+    }
+    #routes {
+      position: relative;
+      min-width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      background: #fffff6ef;
+      border-radius: 30px;
+    }
+    select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    #routes:focus-within {
+      outline: 3px solid teal;
+    }
+    #camera {
+      position: relative;
+    }
+    #camera[data-mode="Close-up"]::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 1px;
+    }
+    #camera {
+      padding: 0;
+    }
+    @media(max-width:720px){#inside span,#layers span{display:none}section button{padding:0}}
+    @media(max-width:430px){section{gap:5px}header{font-size:16px;gap:4px}section button,#routes,#full{min-width:37px;height:37px}}
+    @media(max-width:355px){header>svg{display:none}section{gap:2px}}
+    @media (max-width: 370px) {
+      header {
+        font-size: 15px;
+        gap: 4px;
+      }
+      section {
+        gap: 4px;
+      }
+      header > svg {
+        width: 25px;
+      }
+    }
+    #walk:not([hidden]){display:flex;position:fixed;bottom:calc(5% + 7px);left:3%;gap:5px;z-index:2;font-size:14px}
+    #walk[data-standing=true] #stand,#walk[data-standing=false] button:not(#stand){display:none}
+    #walk button{touch-action:none;user-select:none}
+    #walk button:active{background:#11645d;color:white}
+    #forward,#backward{padding:0}
+    @media(max-width:1020px){#walk[data-standing=true]:not([hidden]){left:50%;transform:translateX(-50%);bottom:calc(5% + 70px);white-space:nowrap}}
+    @media(max-width:610px){#walk:not([hidden]){bottom:calc(5% + 70px);font-size:13px}#walk button{padding:0 10px}}
+  </style>
+  <header>
+    <svg viewBox="0 0 32 32">
+      <rect x="5" y="2" width="22" height="23" rx="6" />
+      <path
+        d="M13 6h6M5 16h22M16 10v6M11 25l-5 5m15-5 5 5M9 28h14M10 20h1m10 0h1"
+      /></svg
+    >Endless Rail
+    <div id="where"></div>
+    <section>
+      <label id="routes" title="Choose starting point"
+        ><svg viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <select aria-label="Choose starting point">
+          <option value="">Start from…</option>
+          <option value="random">Surprise me</option>
+          <optgroup label="Regions">
+            <option value="countryside">Japanese countryside</option>
+            <option value="city">City</option>
+            <option value="mountain">Mountain region</option>
+          </optgroup>
+          <optgroup label="Landmarks">
+          <option value="0">Chureito Pagoda</option>
+          <option value="1">Itsukushima Gate</option>
+          <option value="2">Himeji Castle</option>
+          <option value="3">Minato City</option>
+          <option value="4">Koyo Heights</option>
+          <option value="5">River crossing</option>
+          <option value="6">Mountain tunnel</option>
+          </optgroup>
+          <option value="custom">Enter distance…</option>
+        </select></label
+      >
+      <button id="inside" title="Passenger view (I) · Drag to look around" aria-label="Passenger view" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="15" rx="4"/><path d="M3 8h18M5 21h14M12 8v10"/></svg>
+        <span>Inside</span>
+      </button>
+      <button
+        id="camera"
+        title="Cycle camera: cinematic, close-up, steady"
+        aria-label="Cinematic camera"
+        aria-pressed="true"
+      >
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="6" width="14" height="12" rx="3" />
+          <path d="M16 10l6-4v12l-6-4" />
+        </svg>
+      </button>
+      <button id="layers" aria-label="Toggle scenery layers">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5" /></svg
+        ><span>Scenery on</span></button
+      ><button id="full" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5" />
+        </svg>
+      </button>
+    </section>
+  </header>
+  <div id="walk" role="group" aria-label="Passenger movement" hidden>
+    <button id="stand" title="Stand in the aisle (E)"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m6 13 2-4 5-1 3 4 4 1M13 8l-2 7-5 6m5-6 4 2 2 5"/></svg>Stand up</button>
+    <button id="leftSeat" title="Sit on the left (A)">Sit left</button>
+    <button id="backward" title="Walk toward the rear (S)" aria-label="Walk toward rear"><svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+    <button id="forward" title="Walk toward the front (W)" aria-label="Walk toward front"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+    <button id="rightSeat" title="Sit on the right (D)">Sit right</button>
+  </div>
+  <nav>
+    <button id="play" aria-label="Pause"></button
+    ><button data-speed=".5">0.5×</button
+    ><button data-speed="1" aria-pressed="true">1×</button
+    ><button data-speed="2">2×</button><output>0.00 km</output>
+  </nav>
+</html>
+
