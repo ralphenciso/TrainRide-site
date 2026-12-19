@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<script type="module" crossorigin src="./assets/index-BuNfUJbO.js"></script>
+<script type="module" crossorigin src="./assets/index-D7vWYBJR.js"></script>
 <link rel="icon" href="data:,">
   <meta charset="utf-8" /><meta
     name="viewport"
@@ -99,11 +99,19 @@
     #play {
       margin-right: 8px;
     }
-    output {
-      border-left: 1px solid #b2c7be;
-      margin: 0 12px 0 8px;
-      padding-left: 16px;
-      font-variant-numeric: tabular-nums;
+    #toggle-ui {
+      position: fixed;
+      right: 3%;
+      bottom: calc(5% + 8px);
+      padding: 0;
+      z-index: 2;
+    }
+    body.ui-hidden :is(header, nav, #walk, #music, #player),
+    body.ui-hidden #eye-slash {
+      display: none;
+    }
+    .ui-hidden #toggle-ui:not(:hover):not(:focus-visible) {
+      opacity: 0.25;
     }
     @media (max-width: 550px) {
       header {
@@ -120,9 +128,11 @@
         gap: 0;
         font-size: 13px;
       }
-      output {
-        padding-left: 7px;
-        margin: 0 6px;
+      #toggle-ui {
+        right: 1%;
+        min-width: 36px;
+        height: 36px;
+        bottom: calc(5% + 12px);
       }
     }
     #where {
@@ -293,7 +303,14 @@
     <button id="play" aria-label="Pause"></button
     ><button data-speed=".5">0.5×</button
     ><button data-speed="1" aria-pressed="true">1×</button
-    ><button data-speed="2">2×</button><output>0.00 km</output>
-  </nav>
+    ><button data-speed="2">2×</button>
+  </nav>
+  <button id="toggle-ui" aria-label="Hide UI" title="Hide UI (H)" aria-keyshortcuts="H">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/>
+      <circle cx="12" cy="12" r="3"/>
+      <path id="eye-slash" d="M3 3l18 18"/>
+    </svg>
+  </button>
 </html>
 
