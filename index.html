@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<script type="module" crossorigin src="./assets/index-3yYtvH4A.js"></script>
+<script type="module" crossorigin src="./assets/index-DduQGVVS.js"></script>
 <link rel="icon" href="data:,">
   <meta charset="utf-8" /><meta
     name="viewport"
@@ -191,6 +191,21 @@
     #forward,#backward{padding:0}
     @media(max-width:1020px){#walk[data-standing=true]:not([hidden]){left:50%;transform:translateX(-50%);bottom:calc(5% + 70px);white-space:nowrap}}
     @media(max-width:610px){#walk:not([hidden]){bottom:calc(5% + 70px);font-size:13px}#walk button{padding:0 10px}}
+    #music,#player{position:fixed;right:3%;z-index:3;font-size:14px}
+    #music{top:82px;height:37px;min-width:37px;padding:0 12px;gap:6px}
+    #music[data-playing=true]{background:#11645d;color:white}
+    #music svg{width:18px}
+    #player{top:126px;width:min(278px,94vw);box-sizing:border-box;border-radius:20px;background:#fffff6f7;padding:17px;box-shadow:0 8px 34px #10363533}
+    #player div{display:flex;align-items:center;gap:6px;margin-top:10px}
+    #player small{display:block;color:#436364;margin-top:4px;font-size:12px}
+    #player a{color:inherit}
+    #song{font-size:17px}
+    #timing{font-size:12px;margin-left:auto;font-variant-numeric:tabular-nums}
+    #player button{padding:0 11px;height:36px;box-shadow:none;background:#d9eee7}
+    #player #listen{background:#11645d;color:white;min-width:65px}
+    #volume{width:100%;accent-color:#11645d}
+    @media(max-width:550px){#music{top:70px}#player{top:112px}}
+    @media(max-height:420px){#player{top:12px;max-height:92vh;overflow:auto;z-index:4}}
   </style>
   <header>
     <svg viewBox="0 0 32 32">
@@ -259,6 +274,17 @@
     <button id="forward" title="Walk toward the front (W)" aria-label="Walk toward front"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
     <button id="rightSeat" title="Sit on the right (D)">Sit right</button>
   </div>
+  <button id="music" aria-label="Music" aria-controls="player" aria-expanded="false" title="Music">
+    <svg viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>Music
+  </button>
+  <aside id="player" aria-label="Shuffled music" hidden>
+    <audio preload="none"></audio>
+    <strong id="song" aria-live="polite"></strong>
+    <small>Kevin MacLeod · Shuffle on</small>
+    <div><button id="listen">Play</button><button id="next" aria-label="Next track">Next</button><b id="timing"></b></div>
+    <div><label for="volume">Volume</label><input id="volume" type="range" min="0" max="1" value="0.4" step="0.01"></div>
+    <small><a href="./music/credits.html" target="_blank" rel="noopener">Music credits · CC BY 4.0</a></small>
+  </aside>
   <nav>
     <button id="play" aria-label="Pause"></button
     ><button data-speed=".5">0.5×</button
